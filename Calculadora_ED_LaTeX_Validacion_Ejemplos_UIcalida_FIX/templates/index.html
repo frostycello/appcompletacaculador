@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}Inicio | Calculadora E.D.{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Selecciona un método</h1>
+  <p class="muted">
+    Resultados en <strong>LaTeX</strong> (bonito) + ejemplos rápidos. Entrada con potencias usando <code>^</code> (ej. <code>x^2</code>).
+  </p>
+
+  <div class="grid-2">
+    <a class="tile" href="{{ url_for('separacion') }}">
+      <h2>Separación</h2>
+      <p>Ingresa RHS en: <code>dy/dx = RHS</code></p>
+      <p class="muted">Ej: <code>y</code>, <code>x*y</code>, <code>sin(x)*y</code></p>
+    </a>
+
+    <a class="tile" href="{{ url_for('exactas') }}">
+      <h2>Exactas</h2>
+      <p>Ingresa <code>M</code> y <code>N</code> en: <code>M dx + N dy = 0</code></p>
+      <p class="muted">Incluye validación de exactitud si no lo es.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <strong>Entrada:</strong> acepta <code>sen(y)</code> y <code>e^x</code> (se convierten automáticamente). También acepta <code>**</code>.
+  </div>
+</section>
+{% endblock %}
